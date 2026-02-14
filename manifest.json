@@ -1,0 +1,36 @@
+
+
+{
+   
+  "manifest_version": 3,
+  "name": "Email Writer Assistant",
+  "version": "1.0.0",
+  "default_icon": {
+    "128": "icons/128.png"
+  },
+  "description": "AI-Powered Email Reply Generator",
+  "permissions":["activeTab","storage"],
+  "host_permissions":["http://localhost:8081/*","*://mail.google.com/*"],
+  "action": {
+    "default_icon": {
+    "128": "icons/128.png"
+  },
+    "default_title": "Email Writer Assistant",
+     "default_popup": "popup.html"
+    
+  },
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["*://mail.google.com/*"],
+      "run_at":"document_end",
+      "css":["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [ "icons/*"],
+      "matches": [ "*://mail.google.com/*" ]
+    }
+  ]
+}
